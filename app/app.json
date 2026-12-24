@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "irl.",
+    "slug": "irl",
+    "scheme": "irl",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0E1116",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.irl.bengaluru",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "irl. uses your location to show how far events are and to rank what's near you. It is never shared with other people."
+      }
+    },
+    "android": {
+      "package": "app.irl.bengaluru",
+      "adaptiveIcon": {
+        "backgroundColor": "#0E1116",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-web-browser",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "irl. uses your location to show how far events are and to rank what's near you. It is never shared with other people."
+        }
+      ],
+      "@maplibre/maplibre-react-native",
+      "expo-font",
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

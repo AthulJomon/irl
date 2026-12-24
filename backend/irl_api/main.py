@@ -34,9 +34,19 @@ def _check_secrets() -> None:
         raise RuntimeError(f"Set real values for: {', '.join(n.upper() for n in weak)}")
 
 
+def _install_pipeline() -> None:
+    """Plug the pipeline's link reader into drop previews (P3) when the pipeline is installed."""
+    try:
+        from irl_pipeline.api_hook import install
+    except ImportError:
+        return
+    install()
+
+
 def create_app() -> FastAPI:
     logging.basicConfig(level=logging.INFO)
     _check_secrets()
+    _install_pipeline()
     app = FastAPI(
         title="irl. API",
         version="0.1.0",

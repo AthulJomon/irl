@@ -41,14 +41,33 @@ def _publish_drop(conn: Connection, event_id) -> bool:
     return True
 
 
+_hooks: list = []
+
+
+def add_hook(fn) -> None:
+    """Register ``fn(conn, event_id, kind)``, called after every signal, flag and verify.
+
+    The pipeline uses it to recompute an event's trust score straight away (P6).
+    """
+    if fn not in _hooks:
+        _hooks.append(fn)
+
+
+def _run_hooks(conn: Connection, event_id, kind: str) -> None:
+    for fn in list(_hooks):
+        fn(conn, event_id, kind)
+
+
 def after_signal(conn: Connection, event_id, signal_type: str) -> None:
-    """Hook after a going, saved or confirm. The Pipeline agent can extend this (P6, P7)."""
+    """Hook after a going, saved or confirm."""
     if signal_type == "confirm":
         _publish_drop(conn, event_id)
+    _run_hooks(conn, event_id, signal_type)
 
 
 def after_verify(conn: Connection, event_id) -> None:
     _publish_drop(conn, event_id)
+    _run_hooks(conn, event_id, "verify")
 
 
 def after_flag(conn: Connection, event_id) -> None:
@@ -61,6 +80,7 @@ def after_flag(conn: Connection, event_id) -> None:
         """),
         {"id": event_id, "n": s.flags_to_hide, "now": clock.now()},
     )
+    _run_hooks(conn, event_id, "flag")
 
 
 def run_all(conn: Connection) -> dict[str, int]:

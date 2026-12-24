@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>irl. review</title>
+<style>
+  body { background:#0E1116; color:#E8EAED; font:15px/1.4 system-ui, sans-serif; margin:0; padding:24px; }
+  h1 { margin:0 0 16px; font-size:22px; } h1 span { color:#D7F75B; }
+  input, select, button { font:inherit; padding:8px 10px; border-radius:8px; border:1px solid #2A3038;
+    background:#161B22; color:inherit; }
+  button { cursor:pointer; } button.go { background:#D7F75B; color:#0E1116; border:0; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .card { background:#161B22; border:1px solid #2A3038; border-radius:12px; padding:14px; margin-bottom:10px; }
+  .meta { color:#9AA4AE; font-size:13px; } .row { display:flex; gap:8px; margin-top:10px; }
+  a { color:#5BB8FF; } #msg { color:#F5C451; margin-bottom:12px; }
+</style>
+</head>
+<body>
+<h1>irl<span>.</span> review</h1>
+<div class="bar">
+  <input id="key" type="password" placeholder="Admin key" autocomplete="off">
+  <select id="status"><option>pending</option><option>flagged</option><option>live</option></select>
+  <button class="go" id="load">Load</button>
+</div>
+<div id="msg"></div>
+<div id="list"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function call(path, method = "GET", body) {
+  const r = await fetch(path, { method, headers: { "X-Admin-Key": $("key").value, "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.message || r.status);
+  return data;
+}
+async function load() {
+  $("msg").textContent = "";
+  try {
+    const { events } = await call(`/v1/admin/events?status=${$("status").value}`);
+    $("list").innerHTML = events.length ? "" : "<p class='meta'>Nothing here.</p>";
+    for (const e of events) {
+      const div = document.createElement("div");
+      div.className = "card";
+      const links = e.source_urls.map((u) => /^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">source</a>` : "").join(" ");
+      div.innerHTML = `<b>${esc(e.title)}</b> <span class="meta">${esc(e.category)} · ${esc(e.status)}</span>
+        <div class="meta">${esc(e.starts_at)} · ${esc(e.venue_name)}, ${esc(e.locality)}</div>
+        <div class="meta">trust ${e.trust_score.toFixed(2)} · ${e.dropped_by_user ? "user drop" : "pipeline"} ·
+          confirms ${e.confirms} · flags ${e.flags} ${e.flag_reasons.length ? "(" + e.flag_reasons.map(esc).join(", ") + ")" : ""}</div>
+        <div class="meta">${links}</div>
+        <div class="row"><button data-a="approve">Approve</button><button data-a="reject">Reject</button>
+          <button data-a="verify">Host verified</button></div>`;
+      div.querySelectorAll("button").forEach((b) => b.onclick = async () => {
+        try {
+          const a = b.dataset.a;
+          await call(`/v1/admin/events/${encodeURIComponent(e.id)}/${a}`, "POST", a === "verify" ? { by: "host" } : undefined);
+          load();
+        } catch (err) { $("msg").textContent = err.message; }
+      });
+      $("list").appendChild(div);
+    }
+  } catch (err) { $("msg").textContent = err.message; }
+}
+$("load").onclick = load;
+</script>
+</body>
+</html>

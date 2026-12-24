@@ -183,8 +183,12 @@ class Seeder:
             return conn.execute(text(sql), params).scalar()
 
 
-def load_bengaluru(seeder: Seeder, going: dict[str, int] | None = None) -> Seeded:
-    """Load ``bengaluru.json``. ``going`` optionally gives going counts by event key."""
+def load_bengaluru(seeder: Seeder, going: dict[str, int] | None = None, start_hours=None) -> Seeded:
+    """Load ``bengaluru.json``. ``going`` optionally gives going counts by event key.
+
+    ``start_hours`` optionally maps each fixture's ``starts_in_hours`` to the value to use, so a
+    seed made late at night can keep the "tonight" events inside the Tonight window.
+    """
     data = json.loads(FIXTURES.read_text())
     out = Seeded()
     out.dropper = seeder.user("Fixture dropper")
@@ -197,7 +201,7 @@ def load_bengaluru(seeder: Seeder, going: dict[str, int] | None = None) -> Seede
             title=e["title"],
             category=e["category"],
             vibe=e["vibe"],
-            starts_in_hours=e["starts_in_hours"],
+            starts_in_hours=start_hours(e["starts_in_hours"]) if start_hours else e["starts_in_hours"],
             duration_hours=e["duration_hours"],
             status=e["status"],
             trust=e["trust"],

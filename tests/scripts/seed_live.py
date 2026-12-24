@@ -19,10 +19,25 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # tests/, for fixt
 from fixtures.seed import Seeder, load_bengaluru, wipe  # noqa: E402
 from irl_api import clock  # noqa: E402
 from irl_api.db import get_engine  # noqa: E402
+from irl_api.services import windows  # noqa: E402
 
 # The phone number the end-to-end tests sign in with. In ENV=dev the server writes the code to
 # its log instead of sending an SMS, and the tests read it from there.
 E2E_PHONE = "+919800000001"
+
+
+def tonight_fit(now):
+    """The fixtures put tonight's events 1 to 3 hours from now. Late at night (after about
+    midnight) that would fall after 4 AM, outside the Tonight window, so squeeze those starts into
+    the time left before 4 AM. Everything else keeps its offset."""
+    end = windows.window("tonight", now)[1]
+    hours_left = (end - now).total_seconds() / 3600
+    squeeze = min(1.0, max(hours_left - 0.25, 0.05) / 4.0)
+
+    def fit(h: float) -> float:
+        return h * squeeze if 0 < h < 6 else h
+
+    return fit
 
 
 def main() -> None:
@@ -37,7 +52,9 @@ def main() -> None:
     wipe(engine)
     now = clock.now()
     seeder = Seeder(engine, now)
-    world = load_bengaluru(seeder, going={"indie_gig": 212, "food_walk": 46, "night_run": 12})
+    world = load_bengaluru(
+        seeder, going={"indie_gig": 212, "food_walk": 46, "night_run": 12}, start_hours=tonight_fit(now)
+    )
     signed_in = seeder.user("E2E tester")
     out = {
         "events": world.events,

@@ -1,0 +1,25 @@
+[
+  {
+    "platform": "reddit",
+    "handle": "r/bangalore",
+    "is_partner": false,
+    "reputation": 0.4,
+    "config": {"query": "event OR gig OR meetup OR workshop", "limit": 100}
+  },
+  {
+    "platform": "instagram",
+    "handle": "example_partner_venue",
+    "is_partner": true,
+    "reputation": 0.7,
+    "active": false,
+    "config": {"ig_user_id": "PARTNER_IG_USER_ID", "token_env": "IG_TOKEN_EXAMPLE_PARTNER_VENUE"}
+  },
+  {
+    "platform": "listing",
+    "handle": "example-partner-calendar",
+    "is_partner": true,
+    "reputation": 0.6,
+    "active": false,
+    "config": {"feed_url": "https://example.com/partner-events.ics", "format": "ics"}
+  }
+]

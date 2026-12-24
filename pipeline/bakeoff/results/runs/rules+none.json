@@ -1,0 +1,1406 @@
+[
+ {
+  "id": "p01",
+  "pred": {
+   "is_event": true,
+   "title": "Indie night with The Lumens  this Saturday at The Lumen Room, Indiranagar. Doors",
+   "category": null,
+   "starts_at": "2026-12-26T20:00:00+05:30",
+   "venue_name": "The Lumen Room",
+   "locality": "Indiranagar",
+   "price_inr": 8,
+   "confidence": 0.85
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 0.0012730450000617566,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": true,
+   "venue": true,
+   "locality": true,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p02",
+  "pred": {
+   "is_event": true,
+   "title": "The Lumens are playing Lumen Room (Indiranagar) on Sat 26 Dec, 8pm. 500 entry. A",
+   "category": "Art",
+   "starts_at": "2026-12-26T20:00:00+05:30",
+   "venue_name": null,
+   "locality": "Indiranagar",
+   "price_inr": 500,
+   "confidence": 0.85
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 0.00013727999998991436,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": false,
+   "venue": false,
+   "locality": true,
+   "category": false,
+   "price": true
+  }
+ },
+ {
+  "id": "p03",
+  "pred": {
+   "is_event": true,
+   "title": "Indie Night ft. The Lumens",
+   "category": null,
+   "starts_at": "2026-12-26T20:00:00+05:30",
+   "venue_name": "The Lumen Room",
+   "locality": "Indiranagar",
+   "price_inr": 500,
+   "confidence": 0.95
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 0.00010920599993369251,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": true,
+   "venue": true,
+   "locality": true,
+   "category": false,
+   "price": true
+  }
+ },
+ {
+  "id": "p04",
+  "pred": {
+   "is_event": true,
+   "title": "Sunday sunrise 5K  We start 6 AM sharp at Cubbon Park bandstand. Free, all paces",
+   "category": "Outdoors",
+   "starts_at": "2026-12-27T06:00:00+05:30",
+   "venue_name": null,
+   "locality": "Cubbon Park",
+   "price_inr": 0,
+   "confidence": 0.75
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 0.0001053880000654317,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": false,
+   "venue": false,
+   "locality": true,
+   "category": true,
+   "price": true
+  }
+ },
+ {
+  "id": "p05",
+  "pred": {
+   "is_event": true,
+   "title": "PSA for runners: free 5K at Cubbon Park tomorrow 6am, the bandstand group. No si",
+   "category": "Music",
+   "starts_at": "2026-12-26T06:00:00+05:30",
+   "venue_name": null,
+   "locality": "Cubbon Park",
+   "price_inr": 0,
+   "confidence": 0.75
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 0.0003137979999792151,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": false,
+   "venue": false,
+   "locality": true,
+   "category": false,
+   "price": true
+  }
+ },
+ {
+  "id": "p06",
+  "pred": {
+   "is_event": true,
+   "title": "Wheel-throwing pottery for beginners",
+   "category": "Art",
+   "starts_at": "2026-12-27T11:00:00+05:30",
+   "venue_name": "Kiln & Co",
+   "locality": "Koramangala",
+   "price_inr": 1800,
+   "confidence": 0.95
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 0.00010897199990722584,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": true,
+   "venue": true,
+   "locality": true,
+   "category": true,
+   "price": true
+  }
+ },
+ {
+  "id": "p07",
+  "pred": {
+   "is_event": true,
+   "title": "Pottery for beginners this Sunday 11 AM  at our Koramangala studio (Kiln & Co). ",
+   "category": "Art",
+   "starts_at": "2026-12-27T11:00:00+05:30",
+   "venue_name": null,
+   "locality": "Koramangala",
+   "price_inr": 1800,
+   "confidence": 0.75
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 0.0001238180000200373,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": false,
+   "venue": false,
+   "locality": true,
+   "category": true,
+   "price": true
+  }
+ },
+ {
+  "id": "p08",
+  "pred": {
+   "is_event": true,
+   "title": "Malnad food pop-up  Fri 25 Dec, 12 to 4 PM at Banyan Courtyard, Jayanagar. Akki ",
+   "category": "Food",
+   "starts_at": "2026-12-25T12:00:00+05:30",
+   "venue_name": "Banyan Courtyard",
+   "locality": "Jayanagar",
+   "price_inr": null,
+   "confidence": 0.95
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 8.758900003158487e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": false,
+   "venue": true,
+   "locality": true,
+   "category": true,
+   "price": true
+  }
+ },
+ {
+  "id": "p09",
+  "pred": {
+   "is_event": true,
+   "title": "Quiz night at Hops Republic, Whitefield, tonight 7:30. Teams of up to 4, 300 per",
+   "category": "Meetups",
+   "starts_at": "2026-12-24T07:30:00+05:30",
+   "venue_name": "Hops Republic",
+   "locality": "Whitefield",
+   "price_inr": 300,
+   "confidence": 0.85
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 0.00010053000005427748,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": false,
+   "title": false,
+   "venue": true,
+   "locality": true,
+   "category": true,
+   "price": true
+  }
+ },
+ {
+  "id": "p10",
+  "pred": {
+   "is_event": true,
+   "title": "Christmas eve jazz trio  tonight from 9 PM at Terrace 9, HSR Layout. No cover ch",
+   "category": "Music",
+   "starts_at": "2026-12-24T21:00:00+05:30",
+   "venue_name": "Terrace 9",
+   "locality": "HSR Layout",
+   "price_inr": null,
+   "confidence": 0.85
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 8.327600016855286e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": false,
+   "venue": true,
+   "locality": true,
+   "category": true,
+   "price": false
+  }
+ },
+ {
+  "id": "p11",
+  "pred": {
+   "is_event": true,
+   "title": "Jazz trio at Terrace 9 HSR tonight, 9pm onwards, free entry",
+   "category": "Music",
+   "starts_at": "2026-12-24T21:00:00+05:30",
+   "venue_name": "Terrace 9 HSR",
+   "locality": null,
+   "price_inr": 0,
+   "confidence": 0.8
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 7.373199991889123e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": true,
+   "venue": true,
+   "locality": false,
+   "category": true,
+   "price": true
+  }
+ },
+ {
+  "id": "p12",
+  "pred": {
+   "is_event": true,
+   "title": "Stand-up comedy: Year-End Roast",
+   "category": "Art",
+   "starts_at": "2026-12-30T20:30:00+05:30",
+   "venue_name": "Red Door Studio",
+   "locality": "Church Street",
+   "price_inr": 399,
+   "confidence": 0.95
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 8.605099992564647e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": true,
+   "venue": true,
+   "locality": true,
+   "category": true,
+   "price": true
+  }
+ },
+ {
+  "id": "p13",
+  "pred": {
+   "is_event": true,
+   "title": "Year-end roast  Wed 30th, 8:30pm at Red Door Studio, Church St. Last few seats a",
+   "category": null,
+   "starts_at": "2026-12-30T20:30:00+05:30",
+   "venue_name": "Red Door Studio",
+   "locality": null,
+   "price_inr": 399,
+   "confidence": 0.8
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 0.00023648800015507732,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": false,
+   "venue": true,
+   "locality": false,
+   "category": false,
+   "price": true
+  }
+ },
+ {
+  "id": "p14",
+  "pred": {
+   "is_event": true,
+   "title": "Kannada-English language exchange meetup this Thursday 6:30pm at Second Shelf Ca",
+   "category": "Meetups",
+   "starts_at": "2026-12-24T18:30:00+05:30",
+   "venue_name": "Second Shelf Café",
+   "locality": "Malleshwaram",
+   "price_inr": 0,
+   "confidence": 0.85
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 0.0001081460002296808,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": false,
+   "venue": true,
+   "locality": true,
+   "category": true,
+   "price": true
+  }
+ },
+ {
+  "id": "p15",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 5.412300015450455e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": false,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p16",
+  "pred": {
+   "is_event": true,
+   "title": "Birdwatching walk at Lalbagh",
+   "category": "Outdoors",
+   "starts_at": "2026-12-27T06:30:00+05:30",
+   "venue_name": "Lalbagh West Gate",
+   "locality": "Lalbagh",
+   "price_inr": 200,
+   "confidence": 0.95
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 8.783899988884514e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": true,
+   "venue": true,
+   "locality": false,
+   "category": true,
+   "price": true
+  }
+ },
+ {
+  "id": "p17",
+  "pred": {
+   "is_event": true,
+   "title": "New Year's Eve techno  31.12 from 10 PM at Ferment Lab, Koramangala. Early bird ",
+   "category": "Music",
+   "starts_at": "2026-12-27T22:00:00+05:30",
+   "venue_name": "Ferment Lab",
+   "locality": "Koramangala",
+   "price_inr": 1200,
+   "confidence": 0.85
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 0.0001128629999129771,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": false,
+   "title": false,
+   "venue": true,
+   "locality": true,
+   "category": true,
+   "price": true
+  }
+ },
+ {
+  "id": "p18",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 4.511599991019466e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": false,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p19",
+  "pred": {
+   "is_event": true,
+   "title": "Plum cake bake sale  tomorrow 10 AM till sold out, Copperpot Kitchen, Frazer Tow",
+   "category": "Food",
+   "starts_at": "2026-12-25T10:00:00+05:30",
+   "venue_name": null,
+   "locality": "Frazer Town",
+   "price_inr": null,
+   "confidence": 0.75
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 9.038300004249322e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": false,
+   "venue": false,
+   "locality": true,
+   "category": true,
+   "price": true
+  }
+ },
+ {
+  "id": "p20",
+  "pred": {
+   "is_event": true,
+   "title": "This Saturday!! Details on the poster",
+   "category": "Music",
+   "starts_at": "2026-12-26T19:00:00+05:30",
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.55
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 6.377299996529473e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": true,
+   "price": false
+  }
+ },
+ {
+  "id": "p21",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 2.2658999796476564e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": false,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p22",
+  "pred": {
+   "is_event": true,
+   "title": "Tonight",
+   "category": null,
+   "starts_at": "2026-12-24T19:00:00+05:30",
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.55
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 3.566499981388915e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p23",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 3.9135999941208865e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": false,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p24",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 3.229200001442223e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": false,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p25",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 1.7917000150191598e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": false,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p26",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 1.4534000001731329e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": false,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p27",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 2.7543999976842315e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": false,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p28",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 1.7730999843479367e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": false,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p29",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 1.7435000017940183e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": false,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p30",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 1.3715000250158482e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": false,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p31",
+  "pred": {
+   "is_event": true,
+   "title": "Poster for Sunday's swap",
+   "category": null,
+   "starts_at": "2026-12-27T19:00:00+05:30",
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.55
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 5.265699996925832e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": true
+  }
+ },
+ {
+  "id": "p32",
+  "pred": {
+   "is_event": true,
+   "title": "Details on the flyer, see you Saturday night",
+   "category": null,
+   "starts_at": "2026-12-26T19:00:00+05:30",
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.55
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 6.665399996563792e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "p33",
+  "pred": {
+   "is_event": true,
+   "title": "Lakeside cleanup and picnic",
+   "category": "Outdoors",
+   "starts_at": "2027-01-03T07:00:00+05:30",
+   "venue_name": "Sankey Tank",
+   "locality": "Sadashivanagar",
+   "price_inr": 0,
+   "confidence": 0.95
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 8.843199998409546e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": true,
+   "title": true,
+   "venue": true,
+   "locality": true,
+   "category": true,
+   "price": true
+  }
+ },
+ {
+  "id": "p34",
+  "pred": {
+   "is_event": true,
+   "title": "Kids' Christmas craft morning  tomorrow",
+   "category": null,
+   "starts_at": "2026-12-25T19:00:00+05:30",
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.55
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 5.491500019161322e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true,
+   "start": false,
+   "title": false,
+   "venue": false,
+   "locality": false,
+   "category": false,
+   "price": false
+  }
+ },
+ {
+  "id": "n01",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.6
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 4.0809999973134836e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n02",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.6
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 3.3631999940553214e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n03",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.6
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 2.3450000071534305e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n04",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.6
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 4.705099991042516e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n05",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.6
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 4.4836999904873664e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n06",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.6
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 2.8057000008629984e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n07",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.6
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 3.209100009371468e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n08",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.6
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 2.76079999821377e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n09",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.6
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 5.543900010707148e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n10",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 3.7723999867012026e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n11",
+  "pred": {
+   "is_event": true,
+   "title": "Bengaluru weather today is perfect, 22 degrees and sunny. Best city in December",
+   "category": null,
+   "starts_at": "2026-12-24T19:00:00+05:30",
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.55
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 8.542799992028449e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": false
+  }
+ },
+ {
+  "id": "n12",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 2.6816999934453634e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n13",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.5
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 3.394600003048254e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n14",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.6
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 2.8597000209629186e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n15",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.6
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 3.4884999877249356e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ },
+ {
+  "id": "n16",
+  "pred": {
+   "is_event": false,
+   "title": null,
+   "category": null,
+   "starts_at": null,
+   "venue_name": null,
+   "locality": null,
+   "price_inr": null,
+   "confidence": 0.6
+  },
+  "valid_first_try": true,
+  "error": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "images_ocr": 0,
+  "seconds": 2.1788999902128126e-05,
+  "ocr_text": null,
+  "score": {
+   "valid": true,
+   "is_event": true
+  }
+ }
+]

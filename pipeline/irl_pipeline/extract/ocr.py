@@ -41,8 +41,8 @@ class RapidOcr:
         if not result:
             return ""
         # Each item is [box, text, score]; keep reading order (top to bottom, then left to right).
-        items = sorted(result, key=lambda r: (round(r[0][0][1] / 12), r[0][0][0]))
-        return "\n".join(r[1] for r in items if r[2] >= 0.5)
+        items = sorted(result, key=lambda r: (round(float(r[0][0][1]) / 12), float(r[0][0][0])))
+        return "\n".join(r[1] for r in items if float(r[2]) >= 0.5)
 
 
 class GoogleVisionOcr:

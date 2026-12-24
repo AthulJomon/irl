@@ -40,3 +40,6 @@ ignore = ["B008"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["irl_pipeline"]
+
+[tool.ruff.lint.per-file-ignores]
+"bakeoff/build_sample_set.py" = ["E501"]  # the sample posts are a data table

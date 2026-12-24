@@ -1,0 +1,14 @@
+# Adds the pipeline to the backend's local stack (paths here are relative to backend/). From the repository root:
+#   docker compose -f backend/docker-compose.yml -f pipeline/docker-compose.pipeline.yml up --build
+# The pipeline worker replaces the backend's worker: it runs the API's lifecycle job too.
+services:
+  worker:
+    build:
+      context: ..
+      dockerfile: pipeline/Dockerfile
+    command: celery -A irl_pipeline.worker worker --beat --loglevel=info
+    env_file:
+      - path: ../backend/.env
+        required: false
+      - path: ../pipeline/.env
+        required: false

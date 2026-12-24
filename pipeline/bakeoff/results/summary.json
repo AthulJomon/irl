@@ -1,0 +1,169 @@
+{
+ "configs": [
+  {
+   "config": "rules+none",
+   "ran": true,
+   "posts": 50,
+   "valid_json_first_try_pct": 100.0,
+   "valid_json_pct": 100.0,
+   "is_event_pct": 76.0,
+   "start_time_pct": 47.1,
+   "start_time_poster_only_pct": 0.0,
+   "title_pct": 20.6,
+   "venue_pct": 38.2,
+   "locality_pct": 44.1,
+   "category_pct": 41.2,
+   "price_pct": 50.0,
+   "seconds_mean": 0.0,
+   "seconds_p95": 0.0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cost_per_post_usd": 0.0,
+   "cost_per_1000_posts_usd": 0.0,
+   "errors": []
+  },
+  {
+   "config": "rules+rapidocr",
+   "ran": true,
+   "posts": 50,
+   "valid_json_first_try_pct": 100.0,
+   "valid_json_pct": 100.0,
+   "is_event_pct": 94.0,
+   "start_time_pct": 82.4,
+   "start_time_poster_only_pct": 85.7,
+   "title_pct": 20.6,
+   "venue_pct": 38.2,
+   "locality_pct": 82.4,
+   "category_pct": 67.6,
+   "price_pct": 64.7,
+   "seconds_mean": 0.1,
+   "seconds_p95": 0.41,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cost_per_post_usd": 0.0,
+   "cost_per_1000_posts_usd": 0.0,
+   "errors": [],
+   "ocr_char_similarity_pct": 96.1
+  },
+  {
+   "config": "anthropic:claude-haiku-5-5+none",
+   "ran": false,
+   "needs": [
+    "ANTHROPIC_API_KEY (or `ant auth login`)"
+   ],
+   "estimated_cost_per_post_usd": 0.000149,
+   "estimated_cost_per_1000_posts_usd": 0.15,
+   "estimated_cost_whole_bakeoff_usd": 0.0086
+  },
+  {
+   "config": "anthropic:claude-haiku-5-5+rapidocr",
+   "ran": false,
+   "needs": [
+    "ANTHROPIC_API_KEY (or `ant auth login`)"
+   ],
+   "estimated_cost_per_post_usd": 0.00015,
+   "estimated_cost_per_1000_posts_usd": 0.15,
+   "estimated_cost_whole_bakeoff_usd": 0.0086
+  },
+  {
+   "config": "anthropic:claude-haiku-5-5+model",
+   "ran": false,
+   "needs": [
+    "ANTHROPIC_API_KEY (or `ant auth login`)"
+   ],
+   "estimated_cost_per_post_usd": 0.000186,
+   "estimated_cost_per_1000_posts_usd": 0.19,
+   "estimated_cost_whole_bakeoff_usd": 0.0107
+  },
+  {
+   "config": "anthropic:claude-haiku-5-5+google_vision",
+   "ran": false,
+   "needs": [
+    "ANTHROPIC_API_KEY (or `ant auth login`)",
+    "GOOGLE_VISION_API_KEY"
+   ],
+   "estimated_cost_per_post_usd": 0.00015,
+   "estimated_cost_per_1000_posts_usd": 0.15,
+   "estimated_cost_whole_bakeoff_usd": 0.0086
+  },
+  {
+   "config": "anthropic:claude-sonnet-5-6+rapidocr",
+   "ran": false,
+   "needs": [
+    "ANTHROPIC_API_KEY (or `ant auth login`)"
+   ],
+   "estimated_cost_per_post_usd": 0.003006,
+   "estimated_cost_per_1000_posts_usd": 3.01,
+   "estimated_cost_whole_bakeoff_usd": 0.1728
+  },
+  {
+   "config": "anthropic:claude-sonnet-5-6+model",
+   "ran": false,
+   "needs": [
+    "ANTHROPIC_API_KEY (or `ant auth login`)"
+   ],
+   "estimated_cost_per_post_usd": 0.003714,
+   "estimated_cost_per_1000_posts_usd": 3.71,
+   "estimated_cost_whole_bakeoff_usd": 0.2136
+  },
+  {
+   "config": "anthropic:claude-opus-5-6+model",
+   "ran": false,
+   "needs": [
+    "ANTHROPIC_API_KEY (or `ant auth login`)"
+   ],
+   "estimated_cost_per_post_usd": 0.007428,
+   "estimated_cost_per_1000_posts_usd": 7.43,
+   "estimated_cost_whole_bakeoff_usd": 0.4271
+  }
+ ],
+ "merge": {
+  "embedder": "local",
+  "true_duplicate_pairs": 7,
+  "pairs": 561,
+  "sweep": [
+   {
+    "threshold": 0.5,
+    "duplicates_merged_pct": 71.4,
+    "wrong_merges_pct": 0.0,
+    "wrong_merges": 0
+   },
+   {
+    "threshold": 0.6,
+    "duplicates_merged_pct": 71.4,
+    "wrong_merges_pct": 0.0,
+    "wrong_merges": 0
+   },
+   {
+    "threshold": 0.7,
+    "duplicates_merged_pct": 71.4,
+    "wrong_merges_pct": 0.0,
+    "wrong_merges": 0
+   },
+   {
+    "threshold": 0.75,
+    "duplicates_merged_pct": 14.3,
+    "wrong_merges_pct": 0.0,
+    "wrong_merges": 0
+   },
+   {
+    "threshold": 0.8,
+    "duplicates_merged_pct": 14.3,
+    "wrong_merges_pct": 0.0,
+    "wrong_merges": 0
+   },
+   {
+    "threshold": 0.85,
+    "duplicates_merged_pct": 14.3,
+    "wrong_merges_pct": 0.0,
+    "wrong_merges": 0
+   },
+   {
+    "threshold": 0.9,
+    "duplicates_merged_pct": 14.3,
+    "wrong_merges_pct": 0.0,
+    "wrong_merges": 0
+   }
+  ]
+ }
+}

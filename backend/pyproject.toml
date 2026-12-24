@@ -1,0 +1,50 @@
+[project]
+name = "irl-api"
+version = "0.1.0"
+description = "irl. backend API: a live map of what's on in Bengaluru"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.2",
+  "alembic>=1.13",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "pyjwt>=2.8",
+  "google-auth>=2.30",
+  "requests>=2.32",
+  "httpx>=0.27",
+  "redis>=5.0",
+  "celery>=5.4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "fakeredis>=2.23",
+  "ruff>=0.5",
+  "openapi-spec-validator>=0.7",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["irl_api*"]
+
+[tool.setuptools.package-data]
+irl_api = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["perf: performance check against 5,000 events (slower)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]

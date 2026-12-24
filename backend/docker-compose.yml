@@ -1,0 +1,52 @@
+# Local stack: Postgres (PostGIS + pgvector), Redis, the API, and the Celery worker.
+#   docker compose up --build
+#   curl localhost:8000/v1/health
+services:
+  db:
+    build: ./docker/postgres
+    environment:
+      POSTGRES_USER: irl
+      POSTGRES_PASSWORD: irl
+      POSTGRES_DB: irl
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U irl -d irl"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://irl:irl@db:5432/irl
+      REDIS_URL: redis://redis:6379/0
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+
+  worker:
+    build: .
+    command: celery -A irl_api.worker worker --beat --loglevel=info
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://irl:irl@db:5432/irl
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      api: {condition: service_started}
+
+volumes:
+  pgdata:

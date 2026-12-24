@@ -1,0 +1,16 @@
+{
+  "_note": "Sample data for local development only. The venues and handles are made up. Replace with the real Phase 0 hosts and venues before launch.",
+  "sources": [
+    {"platform": "instagram", "handle": "sample_indiranagar_live", "is_partner": true, "reputation": 0.7},
+    {"platform": "instagram", "handle": "sample_koramangala_runs", "is_partner": true, "reputation": 0.7},
+    {"platform": "reddit", "handle": "r/bangalore", "is_partner": false, "reputation": 0.5},
+    {"platform": "meetup", "handle": "sample-bengaluru-meetups", "is_partner": false, "reputation": 0.6}
+  ],
+  "venues": [
+    {"name": "Sample Hall Indiranagar", "locality": "Indiranagar", "address": "Sample address, 100 Feet Road, Indiranagar", "lng": 77.6408, "lat": 12.9784},
+    {"name": "Sample Courtyard Koramangala", "locality": "Koramangala", "address": "Sample address, 5th Block, Koramangala", "lng": 77.6245, "lat": 12.9352},
+    {"name": "Sample Park HSR", "locality": "HSR Layout", "address": "Sample address, Sector 2, HSR Layout", "lng": 77.6387, "lat": 12.9116},
+    {"name": "Sample Cafe Church Street", "locality": "Church Street", "address": "Sample address, Church Street", "lng": 77.6050, "lat": 12.9750},
+    {"name": "Sample Studio Malleshwaram", "locality": "Malleshwaram", "address": "Sample address, 8th Cross, Malleshwaram", "lng": 77.5713, "lat": 13.0035}
+  ]
+}

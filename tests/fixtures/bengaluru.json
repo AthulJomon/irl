@@ -1,0 +1,21 @@
+{
+  "about": "Repeatable seed set for the 5 seed neighbourhoods (spec task T5). Times are hours from 'now', so the set works on any day. Every status appears: live, pending, ended and flagged. Coordinates are real Bengaluru points; nothing here is a home address.",
+  "venues": [
+    {"key": "toit", "name": "Toit-ish Taproom", "locality": "Indiranagar", "address": "298 100 Feet Road", "lng": 77.6408, "lat": 12.9784},
+    {"key": "cubbon_gate", "name": "Cubbon Park Gate 3", "locality": "Church Street", "address": "Kasturba Road", "lng": 77.5946, "lat": 12.9763},
+    {"key": "koramangala_social", "name": "Koramangala Social Hall", "locality": "Koramangala", "address": "80 Feet Road, 4th Block", "lng": 77.6245, "lat": 12.9352},
+    {"key": "hsr_park", "name": "HSR Sector 2 Park", "locality": "HSR Layout", "address": "27th Main Road", "lng": 77.6387, "lat": 12.9116},
+    {"key": "malleshwaram_market", "name": "Malleshwaram 8th Cross Market", "locality": "Malleshwaram", "address": "8th Cross Road", "lng": 77.5713, "lat": 13.0035},
+    {"key": "church_st_studio", "name": "Church Street Art Studio", "locality": "Church Street", "address": "Church Street", "lng": 77.6050, "lat": 12.9750}
+  ],
+  "events": [
+    {"key": "indie_gig", "title": "Indie gig: three local bands", "category": "Music", "vibe": "Buzzing", "venue": "toit", "starts_in_hours": 2.0, "duration_hours": 3.0, "status": "live", "trust": 0.9, "going": 0, "price_inr": 300, "mentions": [["instagram", "https://instagram.com/p/fixture-indie-gig"], ["instagram", null], ["x", null]]},
+    {"key": "night_run", "title": "Cubbon night run club", "category": "Outdoors", "vibe": "Chill", "venue": "cubbon_gate", "starts_in_hours": 1.0, "duration_hours": 1.5, "status": "live", "trust": 0.8, "going": 0, "price_inr": 0, "mentions": [["meetup", null]]},
+    {"key": "food_walk", "title": "Late-night street food walk", "category": "Food", "vibe": "Hungry", "venue": "koramangala_social", "starts_in_hours": 3.0, "duration_hours": null, "status": "live", "trust": 0.75, "going": 0, "price_inr": null, "mentions": [["reddit", null], ["listing", null]]},
+    {"key": "board_games", "title": "Board games & filter coffee", "category": "Meetups", "vibe": "Cosy", "venue": "malleshwaram_market", "starts_in_hours": 26.0, "duration_hours": 3.0, "status": "live", "trust": 0.7, "going": 0, "price_inr": 150, "mentions": [["meetup", null]]},
+    {"key": "sketch_walk", "title": "Saturday sketch walk", "category": "Art", "vibe": "Creative", "venue": "church_st_studio", "starts_in_hours": 200.0, "duration_hours": 2.0, "status": "live", "trust": 0.7, "going": 0, "price_inr": 0, "mentions": [["instagram", null]]},
+    {"key": "pending_drop", "title": "Rooftop open mic (dropped)", "category": "Music", "vibe": null, "venue": "hsr_park", "starts_in_hours": 2.5, "duration_hours": null, "status": "pending", "trust": 0.0, "going": 0, "price_inr": null, "dropped": true, "mentions": [["user", "https://instagram.com/p/fixture-pending-drop"]]},
+    {"key": "ended_brunch", "title": "Morning brunch market", "category": "Food", "vibe": "Sunny", "venue": "hsr_park", "starts_in_hours": -6.0, "duration_hours": 3.0, "status": "ended", "trust": 0.8, "going": 0, "price_inr": 0, "mentions": [["instagram", null]]},
+    {"key": "flagged_party", "title": "Mystery warehouse party", "category": "Music", "vibe": "Loud", "venue": "koramangala_social", "starts_in_hours": 2.0, "duration_hours": 4.0, "status": "flagged", "trust": 0.4, "going": 0, "price_inr": 999, "mentions": [["x", null]]}
+  ]
+}

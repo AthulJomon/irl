@@ -1,0 +1,29 @@
+# Screen 2: Details opens the event, shows the source trail, Back keeps the filters (AC1, AC3, AC7).
+appId: app.irl.bengaluru
+name: Open an event's details
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: location-later
+    optional: true
+- tapOn:
+    id: card-details
+- assertVisible:
+    id: detail-title
+    text: "Indie gig: three local bands"
+- assertVisible:
+    id: detail-venue
+    text: ".*Toit-ish Taproom.*"
+- assertVisible:
+    id: source-instagram
+- assertVisible:
+    id: source-x
+- assertNotVisible:
+    id: tile-distance          # no location shared
+- tapOn:
+    id: back
+- assertVisible:
+    id: when-tonight
+    selected: true
+- assertVisible: "Indie gig: three local bands"

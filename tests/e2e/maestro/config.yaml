@@ -1,0 +1,13 @@
+# Maestro flows for irl. (spec T6, Q10 default: Maestro). They drive the real app on an Android
+# emulator or iOS simulator against the test backend seeded by tests/scripts/run_live_api.sh.
+# Run all:   maestro test tests/e2e/maestro
+flows:
+  - "0*.yaml"
+executionOrder:
+  continueOnFailure: false
+  flowsOrder:
+    - 01-browse-and-filter
+    - 02-open-detail
+    - 03-going-needs-sign-in
+    - 04-drop-by-hand
+    - 05-drop-by-link

@@ -1,0 +1,33 @@
+# Screen 1: opens on Tonight and All, filters by category and time (AC1, AC2, AC4, AC8).
+appId: app.irl.bengaluru
+name: Browse and filter the map
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: location-later
+    optional: true
+- assertVisible:
+    id: when-tonight
+    selected: true
+- assertVisible:
+    id: chip-All
+    selected: true
+- assertVisible: "Indie gig: three local bands"
+- assertNotVisible: "Rooftop open mic (dropped)"   # pending
+- assertNotVisible: "Mystery warehouse party"      # flagged
+- tapOn:
+    id: chip-Food
+- assertVisible: "Late-night street food walk"
+- assertNotVisible: "Indie gig: three local bands"
+- tapOn:
+    id: chip-All
+- tapOn:
+    id: when-any
+- tapOn:
+    id: chip-Art
+- assertVisible: "Saturday sketch walk"
+- tapOn:
+    id: search
+- inputText: "zzzz nothing like this"
+- assertVisible: "Nothing on for this filter yet. Try another time, or drop one yourself."

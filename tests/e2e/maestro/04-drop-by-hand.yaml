@@ -1,0 +1,38 @@
+# Screen 3 by hand: the button stays disabled until name, day, time, category and place are set,
+# then the drop is created as pending (AC3, AC4, AC6, AC8). Needs flow 03 first (signed in).
+appId: app.irl.bengaluru
+name: Drop an event by hand
+---
+- launchApp
+- tapOn:
+    id: drop-button
+- tapOn:
+    id: mode-manual
+- assertVisible:
+    id: drop-submit
+    enabled: false
+- tapOn:
+    id: drop-name
+- inputText: "Terrace jam session"
+- tapOn: "Tomorrow"
+- tapOn:
+    id: drop-time
+- inputText: "7:00 PM"
+- tapOn:
+    id: cat-Music
+- assertVisible:
+    id: drop-submit
+    enabled: false
+- tapOn:
+    id: drop-place
+- tapOn:
+    id: venue-search
+- inputText: "toit"
+- tapOn: "Toit-ish Taproom"
+- assertVisible:
+    id: drop-place
+    text: ".*Indiranagar.*"
+- tapOn:
+    id: drop-submit
+- assertVisible: "It’s on the map (pending)"
+- assertVisible: "Nearby people will be asked to confirm it. You earn a Scout point when it goes live."

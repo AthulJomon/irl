@@ -1,0 +1,177 @@
+name: tests
+
+# The Tester agent's suites (spec T1): API integration and contract tests on a real Postgres,
+# and app end-to-end tests that drive the real screens against the real backend.
+# Both run on every pull request. The Maestro device run is started by hand for now.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      maestro:
+        description: "Also run the Maestro flows on an Android emulator"
+        type: boolean
+        default: false
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: API integration and contract tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/pyproject.toml
+            tests/requirements.txt
+
+      - name: Start Postgres with PostGIS and pgvector
+        run: |
+          docker build -t irl-postgres backend/docker/postgres
+          docker run -d --name pg -p 5432:5432 \
+            -e POSTGRES_USER=irl -e POSTGRES_PASSWORD=irl -e POSTGRES_DB=irl_it irl-postgres
+          for i in $(seq 1 30); do docker exec pg pg_isready -U irl -d irl_it && break; sleep 2; done
+
+      - name: Install
+        run: |
+          pip install -e "backend[dev]"
+          pip install -r tests/requirements.txt
+
+      - name: Lint the tests
+        working-directory: tests
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Run the API tests
+        working-directory: tests
+        env:
+          IRL_TEST_DATABASE_URL: postgresql+psycopg://irl:irl@localhost:5432/irl_it
+        run: pytest --junitxml=api-results.xml
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-test-results
+          path: tests/api-results.xml
+
+  app-e2e:
+    name: App end-to-end tests on the real backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Start Postgres with PostGIS and pgvector
+        run: |
+          docker build -t irl-postgres backend/docker/postgres
+          docker run -d --name pg -p 5432:5432 \
+            -e POSTGRES_USER=irl -e POSTGRES_PASSWORD=irl -e POSTGRES_DB=irl_e2e irl-postgres
+          for i in $(seq 1 30); do docker exec pg pg_isready -U irl -d irl_e2e && break; sleep 2; done
+
+      - name: Install
+        run: |
+          pip install -e "backend[dev]"
+          cd app && npm ci --no-audit --no-fund
+
+      - name: Run the app end-to-end tests
+        env:
+          IRL_PYTHON: python
+        run: tests/app-integration/run.sh --ci
+
+      - name: Backend log
+        if: failure()
+        run: tail -200 /tmp/irl-e2e-api.log || true
+
+  maestro-android:
+    name: Maestro flows on Android (manual)
+    if: github.event_name == 'workflow_dispatch' && inputs.maestro
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Start Postgres and the seeded test backend
+        run: |
+          docker build -t irl-postgres backend/docker/postgres
+          docker run -d --name pg -p 5432:5432 \
+            -e POSTGRES_USER=irl -e POSTGRES_PASSWORD=irl -e POSTGRES_DB=irl_e2e irl-postgres
+          for i in $(seq 1 30); do docker exec pg pg_isready -U irl -d irl_e2e && break; sleep 2; done
+          pip install -e "backend[dev]"
+          IRL_API_PORT=8765 tests/scripts/run_live_api.sh
+          nohup python tests/e2e/maestro/code_server.py --log /tmp/irl-e2e-api.log >/tmp/code-server.log 2>&1 &
+
+      - name: Build the app (debug) pointed at the test backend
+        working-directory: app
+        env:
+          EXPO_PUBLIC_USE_MOCK_API: "false"
+          EXPO_PUBLIC_API_URL: http://10.0.2.2:8765   # the host machine, seen from the emulator
+        run: |
+          npm ci --no-audit --no-fund
+          npx expo prebuild --platform android --no-install
+          (cd android && ./gradlew assembleDebug --no-daemon)
+          nohup npx expo start --port 8081 >/tmp/metro.log 2>&1 &
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: Run the flows on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          script: |
+            adb install app/android/app/build/outputs/apk/debug/app-debug.apk
+            adb reverse tcp:8081 tcp:8081
+            maestro test tests/e2e/maestro -e CODE_URL=http://127.0.0.1:8766 --format junit --output maestro-results.xml
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maestro-results
+          path: |
+            maestro-results.xml
+            /tmp/irl-e2e-api.log
+            /tmp/metro.log

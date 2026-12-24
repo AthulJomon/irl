@@ -1,0 +1,45 @@
+# Screen 1 AC7 and AC10: a signed-out "I'm going" asks for sign-in, then completes.
+# In ENV=dev the test server writes the sign-in code to its log; code_server.py serves it and
+# wait_for_code.js reads it. Run with: maestro test -e CODE_URL=http://127.0.0.1:8766 ...
+appId: app.irl.bengaluru
+name: Going needs sign-in
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: location-later
+    optional: true
+- assertVisible:
+    id: card-going-count
+    text: "212 going"
+- tapOn:
+    id: card-going
+- assertVisible:
+    id: signin-phone
+- tapOn:
+    id: signin-phone
+- inputText: "9800000001"
+- tapOn:
+    id: signin-send
+- assertVisible:
+    id: signin-code
+- runScript:
+    file: wait_for_code.js
+    env:
+      CODE_URL: ${CODE_URL}
+- tapOn:
+    id: signin-code
+- inputText: ${output.code}
+- tapOn:
+    id: signin-verify
+- assertVisible:
+    id: card-going
+    text: "You’re going ✓"
+- assertVisible:
+    id: card-going-count
+    text: "213 going"
+- tapOn:
+    id: card-going
+- assertVisible:
+    id: card-going-count
+    text: "212 going"

@@ -3,11 +3,10 @@
  * sign-in code the dev server writes to its log.
  *
  * React Native's Jest setup replaces fetch with a stub, so the app's HTTP client is given a small
- * fetch built on Node's own http module instead. Everything else is the app's real code.
+ * fetch that calls curl instead. Everything else is the app's real code.
  */
 import { execFileSync } from 'child_process';
 import * as fs from 'fs';
-import * as http from 'http';
 import * as path from 'path';
 import { getApiToken } from '@/api';
 import { createHttpApi } from '@/api/http';
@@ -36,32 +35,33 @@ export function reseed(): Seed {
 
 type FetchInit = { method?: string; headers?: Record<string, string>; body?: string; signal?: AbortSignal };
 
+/**
+ * A fetch for the app's HTTP client, made with curl in a child process.
+ *
+ * Inside the React Native Jest environment, sockets opened from the test process were sometimes
+ * not serviced for many seconds while screens rendered, which made the tests flaky. Running each
+ * request through curl sidesteps that; a request to the local test server takes a few ms.
+ */
 export function nodeFetch(url: string, init: FetchInit = {}): Promise<any> {
-  return new Promise((resolve, reject) => {
-    if (process.env.E2E_DEBUG) process.stdout.write(`${Date.now() % 100000} >> ${init.method ?? "GET"} ${url} ${JSON.stringify(init.headers)} body=${init.body === undefined ? "none" : JSON.stringify(init.body)}\n`);
-    const req = http.request(url, { method: init.method ?? 'GET', headers: init.headers, agent: false }, (res) => {
-      const chunks: Buffer[] = [];
-      res.on('data', (c) => chunks.push(c));
-      res.on('end', () => {
-        const text = Buffer.concat(chunks).toString('utf8');
-        const status = res.statusCode ?? 0;
-        if (process.env.E2E_DEBUG) process.stdout.write(`${Date.now() % 100000} << ${status} ${url}\n`);
-        resolve({ ok: status >= 200 && status < 300, status, text: async () => text, json: async () => JSON.parse(text) });
-      });
+  const args = ['-s', '-S', '-X', init.method ?? 'GET', '-w', '\n%{http_code}', '--max-time', '15'];
+  for (const [k, v] of Object.entries(init.headers ?? {})) args.push('-H', `${k}: ${v}`);
+  if (init.body !== undefined) args.push('--data-binary', '@-');
+  args.push(url);
+  try {
+    const out = execFileSync('curl', args, { input: init.body ?? '', encoding: 'utf8' });
+    const cut = out.lastIndexOf('\n');
+    const text = out.slice(0, cut);
+    const status = Number(out.slice(cut + 1));
+    if (process.env.E2E_DEBUG) process.stdout.write(`${init.method ?? 'GET'} ${url} -> ${status}\n`);
+    return Promise.resolve({
+      ok: status >= 200 && status < 300,
+      status,
+      text: async () => text,
+      json: async () => JSON.parse(text),
     });
-    if (process.env.E2E_DEBUG) {
-      const t0 = Date.now();
-      req.on('socket', (sock) => {
-        process.stdout.write(`   socket +${Date.now() - t0}\n`);
-        sock.on('connect', () => process.stdout.write(`   connect +${Date.now() - t0}\n`));
-      });
-      req.on('response', () => process.stdout.write(`   response +${Date.now() - t0}\n`));
-    }
-    req.on('error', reject);
-    init.signal?.addEventListener('abort', () => req.destroy(new Error('aborted')));
-    if (init.body) req.write(init.body);
-    req.end();
-  });
+  } catch (e) {
+    return Promise.reject(e);
+  }
 }
 
 /** The app's own HTTP API client, pointed at the live backend. */

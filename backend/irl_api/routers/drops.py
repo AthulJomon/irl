@@ -19,7 +19,12 @@ from ..services import extractor, geocoder, venues
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/v1/drops", tags=["drops"])
-ERRORS = {400: {"model": ErrorOut}, 401: {"model": ErrorOut}, 422: {"model": ErrorOut}, 429: {"model": ErrorOut}}
+ERRORS = {
+    400: {"model": ErrorOut},
+    401: {"model": ErrorOut},
+    422: {"model": ErrorOut, "description": "Could not process"},
+    429: {"model": ErrorOut},
+}
 
 _pool = concurrent.futures.ThreadPoolExecutor(max_workers=8, thread_name_prefix="drop-preview")
 

@@ -949,7 +949,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Content",
+            "description": "Could not process",
             "content": {
               "application/json": {
                 "schema": {
@@ -1025,7 +1025,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Content",
+            "description": "Could not process",
             "content": {
               "application/json": {
                 "schema": {

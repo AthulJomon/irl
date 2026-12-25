@@ -49,7 +49,7 @@ The OpenAPI file is served at `/v1/openapi.json` (docs at `/v1/docs`) and commit
 
 ## Keys and secrets
 
-Nothing real is committed. Set these in `.env` or the deploy environment:
+Nothing real is committed. Set these in `.env` or the deploy environment. Where to get each one, step by step: [docs/SETUP.md](../docs/SETUP.md).
 
 | Variable | What it is |
 | --- | --- |
@@ -58,7 +58,8 @@ Nothing real is committed. Set these in `.env` or the deploy environment:
 | `ADMIN_API_KEY` | Key for the Phase 0 review endpoints and page at `/v1/admin` |
 | `GOOGLE_CLIENT_IDS` | Google OAuth client IDs for the iOS, Android and web apps (comma separated) |
 | `GOOGLE_PLACES_API_KEY` | Google Places API (New) key, server side only |
-| `SMS_PROVIDER` | Not chosen yet (open question Q5). `console` logs codes in dev only |
+| `SMS_PROVIDER` | Not chosen yet (open question Q5, see [docs/sms-providers.md](../docs/sms-providers.md)). `console` logs codes in dev only |
+| `CORS_ORIGINS` | Browser origins allowed to call the API, as a JSON list. Only needed for web |
 
 Outside `ENV=dev` the API refuses to start with placeholder secrets.
 

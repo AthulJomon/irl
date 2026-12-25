@@ -1,5 +1,6 @@
 import type { IrlApi, TokenGetter } from './client';
 import { ApiError } from './errors';
+import { tokenRejected } from './session';
 import type { EventsQuery, LngLatPoint, VenueSearchResult } from './types';
 
 type FetchLike = typeof fetch;
@@ -21,9 +22,24 @@ export function createHttpApi(baseUrl: string, getToken: TokenGetter, fetchImpl:
   const root = baseUrl.replace(/\/+$/, '') + '/v1';
 
   async function call<T>(method: string, path: string, body?: unknown, timeoutMs = 15000): Promise<T> {
+    const token = getToken();
+    try {
+      return await send<T>(method, path, body, timeoutMs, token);
+    } catch (e) {
+      // The stored sign-in was turned down (it expired or was revoked). Browsing needs no sign-in,
+      // so forget the token and ask again without it. A call that does need sign-in then fails
+      // with 401 not_signed_in, which the screens already handle.
+      if (token && e instanceof ApiError && e.status === 401 && e.code === 'invalid_token') {
+        tokenRejected();
+        return send<T>(method, path, body, timeoutMs, null);
+      }
+      throw e;
+    }
+  }
+
+  async function send<T>(method: string, path: string, body: unknown, timeoutMs: number, token: string | null): Promise<T> {
     const headers: Record<string, string> = { Accept: 'application/json' };
     if (body !== undefined) headers['Content-Type'] = 'application/json';
-    const token = getToken();
     if (token) headers.Authorization = `Bearer ${token}`;
 
     const controller = new AbortController();

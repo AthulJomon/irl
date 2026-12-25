@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { setApiToken } from '@/api';
+import { onTokenRejected, setApiToken } from '@/api';
 import type { AuthResponse, User } from '@/api/types';
 import { KEYS, storage } from '@/lib/storage';
 
@@ -84,6 +84,10 @@ export function AuthProvider({ children, initialToken }: { children: ReactNode; 
     setUser(null);
     await Promise.all([storage.remove(KEYS.token), storage.remove(KEYS.user)]);
   }, []);
+
+  // The backend turned the stored sign-in down (expired or revoked): sign out, so the app stops
+  // sending it and the next action that needs sign-in asks for it again.
+  useEffect(() => onTokenRejected(() => void signOut()), [signOut]);
 
   const requireAuth = useCallback((action: PendingAction, reason?: string) => {
     if (tokenRef.current) {

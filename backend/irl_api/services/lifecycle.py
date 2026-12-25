@@ -4,6 +4,8 @@
   verifies it. The dropper earns a scout point when it goes live (Q18).
 - live (or pending) goes to ended at ends_at, or 4 hours after starts_at when ends_at is null.
 - live goes to flagged when its flags reach the threshold (Q9 default: 3), pending hand review.
+  Once an admin approves an event, the flags it had are reviewed: only flags made after
+  ``reviewed_at`` count towards the threshold again.
 
 Pipeline events (no dropped_by) go live through the trust score, which is the Pipeline agent's
 job (P6); this module never publishes them.
@@ -15,9 +17,14 @@ changes.
 
 from sqlalchemy import Connection, text
 
-from .. import clock
+from .. import cache, clock
 from ..config import get_settings
 from .presenters import effective_end_sql
+
+# Flags that count towards hiding event ``e``: those made since an admin last approved it.
+UNREVIEWED_FLAGS_SQL = (
+    "(SELECT count(*) FROM flags f WHERE f.event_id = e.id AND (e.reviewed_at IS NULL OR f.created_at > e.reviewed_at))"
+)
 
 
 def _publish_drop(conn: Connection, event_id) -> bool:
@@ -34,6 +41,7 @@ def _publish_drop(conn: Connection, event_id) -> bool:
     ).first()
     if row is None:
         return False
+    cache.tonight_changed(conn)
     conn.execute(
         text("UPDATE users SET scout_points = scout_points + :p WHERE id = :u"),
         {"p": s.scout_points_per_live_drop, "u": row.dropped_by},
@@ -72,14 +80,16 @@ def after_verify(conn: Connection, event_id) -> None:
 
 def after_flag(conn: Connection, event_id) -> None:
     s = get_settings()
-    conn.execute(
-        text("""
+    hidden = conn.execute(
+        text(f"""
             UPDATE events e SET status = 'flagged', updated_at = :now
             WHERE e.id = :id AND e.status IN ('live', 'pending')
-              AND (SELECT count(*) FROM flags f WHERE f.event_id = e.id) >= :n
+              AND {UNREVIEWED_FLAGS_SQL} >= :n
         """),
         {"id": event_id, "n": s.flags_to_hide, "now": clock.now()},
-    )
+    ).rowcount
+    if hidden:
+        cache.tonight_changed(conn)
     _run_hooks(conn, event_id, "flag")
 
 
@@ -98,11 +108,13 @@ def run_all(conn: Connection) -> dict[str, int]:
         {"now": now},
     ).rowcount
     flagged = conn.execute(
-        text("""
+        text(f"""
             UPDATE events e SET status = 'flagged', updated_at = :now
             WHERE e.status IN ('live', 'pending')
-              AND (SELECT count(*) FROM flags f WHERE f.event_id = e.id) >= :n
+              AND {UNREVIEWED_FLAGS_SQL} >= :n
         """),
         {"n": s.flags_to_hide, "now": now},
     ).rowcount
+    if ended or flagged:
+        cache.tonight_changed(conn)
     return {"published": published, "ended": ended, "flagged": flagged}

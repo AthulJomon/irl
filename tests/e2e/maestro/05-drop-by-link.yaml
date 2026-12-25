@@ -1,0 +1,29 @@
+# Screen 3 by link (AC1, AC7): a link already on the map points to that event; a link the server
+# can't read switches to filling it in by hand. Needs flow 03 first (signed in).
+appId: app.irl.bengaluru
+name: Drop an event by link
+---
+- launchApp
+- tapOn:
+    id: drop-button
+- tapOn:
+    id: drop-link
+- inputText: "https://www.instagram.com/p/fixture-indie-gig/"
+- assertVisible:
+    id: drop-existing
+    text: ".*Already on the map.*"
+- assertVisible:
+    id: drop-submit
+    enabled: false
+- tapOn:
+    id: drop-close
+- tapOn:
+    id: drop-button
+- tapOn:
+    id: drop-link
+- inputText: "https://example.com/events/new-thing"
+- assertVisible:
+    id: drop-link-error
+    text: ".*couldn’t read that link.*"
+- assertVisible:
+    id: drop-name

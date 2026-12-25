@@ -8,8 +8,6 @@
 
 from datetime import timedelta
 
-import pytest
-
 from irl_api.services import lifecycle
 
 from .conftest import ADMIN_HEADERS, CITY_BBOX, NOW, events_in
@@ -137,12 +135,6 @@ class TestFlagTakedown:
         listed = api.get("/v1/admin/events", params={"status": "flagged"}, headers=ADMIN_HEADERS).json()["events"]
         assert gig in [e["id"] for e in listed]
 
-    @pytest.mark.bug
-    @pytest.mark.xfail(
-        strict=True,
-        reason="Bug: the 5-minute lifecycle job flags an event again after an admin approves it, "
-        "because it only counts flags and ignores the review.",
-    )
     def test_an_approved_event_stays_on_the_map(self, api, seed, world):
         gig = world.events["indie_gig"]
         for name in "ABC":

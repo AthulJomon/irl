@@ -175,12 +175,6 @@ class TestTonightCache:
         assert r.status_code == 200
         assert r.json()["events"]
 
-    @pytest.mark.bug
-    @pytest.mark.xfail(
-        strict=True,
-        reason="Bug: an event taken down by flags keeps showing on the Tonight map for up to 60 seconds, "
-        "because the cache is not cleared when an event's status changes (Screen 1 AC4).",
-    )
     def test_a_flagged_event_leaves_the_map_at_once(self, api, seed, world, redis):
         gig = world.events["indie_gig"]
         assert gig in [e["id"] for e in api.get("/v1/events", params={"bbox": CITY_BBOX}).json()["events"]]

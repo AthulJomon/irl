@@ -5,6 +5,7 @@ from functools import lru_cache
 
 from sqlalchemy import Connection, Engine, create_engine
 
+from . import cache
 from .config import get_settings
 
 
@@ -20,6 +21,8 @@ def get_db() -> Iterator[Connection]:
             yield conn
         except BaseException:
             conn.rollback()
+            cache.forget_changes(conn)
             raise
         else:
             conn.commit()
+            cache.after_commit(conn)

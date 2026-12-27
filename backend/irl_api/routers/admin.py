@@ -11,7 +11,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import Connection, text
 
-from .. import clock, ids
+from .. import cache, clock, ids
 from ..config import get_settings
 from ..db import get_db
 from ..errors import ApiError, conflict, not_found
@@ -120,6 +120,7 @@ def _set_status(conn: Connection, event_id: str, to: str, allowed_from: tuple[st
         text("UPDATE events SET status = CAST(:s AS event_status), updated_at = :now WHERE id = :id"),
         {"s": to, "id": uid, "now": clock.now()},
     )
+    cache.tonight_changed(conn)
     return uid, row.status
 
 
@@ -129,6 +130,8 @@ def _set_status(conn: Connection, event_id: str, to: str, allowed_from: tuple[st
 def approve(event_id: str = Path(..., alias="id"), conn: Connection = Depends(get_db)):
     """Put a pending or flagged event on the map. A user drop earns its dropper a scout point."""
     uid, was = _set_status(conn, event_id, "live", ("pending", "flagged"))
+    # The flags it has now count as reviewed, so the flag threshold only counts newer flags.
+    conn.execute(text("UPDATE events SET reviewed_at = :now WHERE id = :id"), {"now": clock.now(), "id": uid})
     s = get_settings()
     if was == "pending":
         conn.execute(

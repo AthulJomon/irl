@@ -28,3 +28,4 @@ export function setApiForTests(api: IrlApi | null) {
 
 export * from './types';
 export { ApiError, isApiError } from './errors';
+export { onTokenRejected } from './session';

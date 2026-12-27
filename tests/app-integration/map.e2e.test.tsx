@@ -115,11 +115,9 @@ describe('Map on the real backend', () => {
 });
 
 describe('Signed-in sessions that went stale', () => {
-  // Known bug, written as a failing test (it.failing passes while the bug is there, and fails
-  // once it is fixed, so the marker can be removed). Tokens last 30 days. After that the backend
-  // answers every map request with 401, even though browsing needs no sign-in (Screen 1 AC10,
-  // Q12), and the app keeps sending the old token, so the map stays empty.
-  it.failing('an expired sign-in still lets the person browse the map', async () => {
+  // Tokens last 30 days. After that the backend answers with 401 invalid_token, even on the map,
+  // which needs no sign-in (Screen 1 AC10, Q12). The app drops the dead token and browses on.
+  it('an expired sign-in still lets the person browse the map', async () => {
     await renderLive({ token: 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ4In0.expired-or-revoked' });
     expect(await screen.findByTestId(`pin-${seed.events.indie_gig}`, {}, T)).toBeTruthy();
   });

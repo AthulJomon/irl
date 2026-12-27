@@ -69,3 +69,41 @@ def put(k: str, value, ttl: int) -> None:
         c.setex(k, ttl, json.dumps(value, default=str))
     except redis.RedisError as e:  # pragma: no cover
         log.warning("redis set failed: %s", e)
+
+
+TONIGHT_PATTERN = "irl:events:tonight:*"
+_STALE = "irl_tonight_stale"
+
+
+def clear_tonight() -> None:
+    """Drop every cached Tonight answer, so a status change shows on the map at once."""
+    c = client()
+    if c is None:
+        return
+    try:
+        keys = list(c.scan_iter(match=TONIGHT_PATTERN, count=500))
+        if keys:
+            c.delete(*keys)
+    except redis.RedisError as e:  # pragma: no cover
+        log.warning("redis clear failed: %s", e)
+
+
+def tonight_changed(conn) -> None:
+    """Call when an event joins or leaves the map inside ``conn``'s transaction.
+
+    The cache is cleared now and again once the transaction commits (see ``after_commit``), so a
+    request that refilled it between the two with the old answer cannot keep that answer for 60 s.
+    """
+    conn.info[_STALE] = True
+    clear_tonight()
+
+
+def after_commit(conn) -> None:
+    """Run by whoever commits ``conn`` (the request dependency and the lifecycle job)."""
+    if conn.info.pop(_STALE, False):
+        clear_tonight()
+
+
+def forget_changes(conn) -> None:
+    """The transaction rolled back, so nothing changed on the map."""
+    conn.info.pop(_STALE, None)

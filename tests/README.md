@@ -86,16 +86,19 @@ adjust it on its first run.
 - `tests/fixtures/seed.py` builds any world a test needs (`seed.event(status="pending")`), and
   `world` loads the shared Bengaluru set.
 
-## Known bugs found
+## Bugs found and fixed
 
-Each has a test that fails today. The tests are marked so CI stays green until they are fixed.
+The tests found these four bugs. Each is fixed, and its test now passes like any other.
 
-| # | Bug | Spec | Test |
-| --- | --- | --- | --- |
-| 1 | The 5-minute lifecycle job flags an event again after an admin approves it, because it only counts flags. An approved event disappears within 5 minutes | B9, B11 | `api/test_lifecycle.py::TestFlagTakedown::test_an_approved_event_stays_on_the_map` |
-| 2 | The app's day picker offers the 60th day at any time, but the API counts 60 days from this minute. Dropping an evening event on day 60 in the afternoon is refused | Screen 3 AC5 | `api/test_drops_and_venues.py::TestCreate::test_sixty_days_ahead_later_in_the_day_is_accepted` |
-| 3 | With Redis on, an event taken down by flags keeps showing on the Tonight map for up to 60 seconds, because the cache isn't cleared when a status changes | Screen 1 AC4 | `api/test_privacy_and_cache.py::TestTonightCache::test_a_flagged_event_leaves_the_map_at_once` |
-| 4 | After a sign-in expires (30 days), the map stays empty. The API answers public map requests with 401 when the token is bad, and the app keeps sending it | Screen 1 AC10, Q12 | `app-integration/map.e2e.test.tsx` "an expired sign-in still lets the person browse the map" |
+| # | Bug | Fix | Spec | Test |
+| --- | --- | --- | --- | --- |
+| 1 | The 5-minute lifecycle job flagged an event again after an admin approved it, because it only counted flags | Approving records `events.reviewed_at` (migration 0003); only flags made after it count towards hiding the event | B9, B11 | `api/test_lifecycle.py::TestFlagTakedown::test_an_approved_event_stays_on_the_map` |
+| 2 | The day picker offers the 60th day at any time, but the API counted 60 days from this minute, so an evening event on day 60 dropped in the afternoon was refused | The API compares calendar days in Bengaluru time, as the day picker does | Screen 3 AC5 | `api/test_drops_and_venues.py::TestCreate::test_sixty_days_ahead_later_in_the_day_is_accepted` |
+| 3 | With Redis on, an event taken down by flags kept showing on the Tonight map for up to 60 seconds | Every status change clears the Tonight cache, once in the transaction and again after it commits | Screen 1 AC4 | `api/test_privacy_and_cache.py::TestTonightCache::test_a_flagged_event_leaves_the_map_at_once` |
+| 4 | After a sign-in expired (30 days), the map stayed empty: the API answers 401 to a bad token and the app kept sending it | The app signs out when the API turns its token down and repeats the request without it | Screen 1 AC10, Q12 | `app-integration/map.e2e.test.tsx` "an expired sign-in still lets the person browse the map" |
+
+A new bug gets a test marked `@pytest.mark.bug` with `xfail(strict=True)` (or `it.failing` in Jest)
+until it is fixed, so CI stays green while it is open.
 
 Notes that are not bugs but worth knowing:
 
@@ -119,13 +122,13 @@ checked and the rest needs a device, a decision or code that isn't in `main` yet
 | 1 | Opens on Tonight and All | Covered | `test_when_windows::test_tonight_is_the_default`, `test_map::TestFilters`, e2e map "opens on Tonight and All", Maestro 01 |
 | 2 | When or category refresh within 1 s on 4G, no full reload | Partly | e2e map "a category chip refreshes the pins"; API p95 is about 25 ms at 5,000 events. The 4G timing needs a device |
 | 3 | Pan and zoom fetch the new box only, no flicker | Partly | `test_map::TestBoundingBox`; flicker needs the real map on a device |
-| 4 | Only live events appear | Covered (bug 3) | `test_map::TestOnlyLiveEvents`, e2e map, Maestro 01 |
+| 4 | Only live events appear | Covered (bug 3, fixed) | `test_map::TestOnlyLiveEvents`, e2e map, Maestro 01 |
 | 5 | Pin colour is its category, label is the going count | Covered | `test_map::TestPinsAndCard`, e2e map "pins show the going count"; colour in app unit tests |
 | 6 | Tapping a pin selects it; Details opens screen 2 | Covered | e2e map "Details opens the event"; pin tap in app unit tests |
 | 7 | "I'm going" toggles, count rises by 1, tap again undoes | Covered | `test_signals_and_flags::TestGoing`, e2e map "going and undo reach the backend", Maestro 03 |
 | 8 | Empty message when nothing matches | Covered | e2e map "shows the empty message", Maestro 01 |
 | 9 | Drop an event button opens screen 3 | Covered | e2e map "Details opens the event, and the drop button opens screen 3" |
-| 10 | Signed-out browsing; "I'm going" asks for sign-in, then completes | Covered (bug 4) | e2e map sign-in flow, `test_signals_and_flags::TestSignedOut`, Maestro 03 |
+| 10 | Signed-out browsing; "I'm going" asks for sign-in, then completes | Covered (bug 4, fixed) | e2e map sign-in flow, `test_signals_and_flags::TestSignedOut`, Maestro 03 |
 | 11 | 44 by 44 point targets and accessible labels | Not yet | Needs a layout check on a device (Maestro or an accessibility scanner) |
 
 ### Screen 2: Event detail
@@ -149,7 +152,7 @@ checked and the rest needs a device, a decision or code that isn't in `main` yet
 | 2 | Every auto-filled field can be edited | Partly | App unit tests; needs a real link reader for the e2e version |
 | 3 | Manual mode needs name, day, time, category, place; button disabled until then | Covered | e2e drop "by hand", `test_drops_and_venues::TestCreate`, Maestro 04 |
 | 4 | Pin the place: search a venue or drop a pin; shows the locality | Partly | e2e drop venue search, `TestVenueSearch`; dropping a pin needs the real map |
-| 5 | Day picker refuses past dates and more than 60 days | Covered (bug 2) | `TestCreate` date tests, app unit tests |
+| 5 | Day picker refuses past dates and more than 60 days | Covered (bug 2, fixed) | `TestCreate` date tests, app unit tests |
 | 6 | Submitting creates a pending event with the success text | Covered | e2e drop "by hand", `TestCreate::test_a_drop_starts_pending` |
 | 7 | The same link twice links to the first event | Covered | `TestSameLinkTwice`, e2e drop "a link already on the map", Maestro 05 |
 | 8 | Dropping needs sign-in | Covered | `TestCreate::test_needs_sign_in`, e2e drop "needs sign-in" |
@@ -164,7 +167,7 @@ checked and the rest needs a device, a decision or code that isn't in `main` yet
 | When windows (Q2): Tonight to 4 AM, weekend Fri 6 PM to Sun midnight, Anytime 30 days, IST | Covered | `test_when_windows.py` (every edge, 33 frozen times) |
 | 10 drops and 20 flags per user per day | Covered | `TestCreate::test_ten_drops_a_day_then_rate_limited`, `TestFlags::test_twenty_flags_a_day_then_rate_limited` |
 | Errors are `{ "error", "message" }` with the right status | Covered | `test_contract.py` checks every error response |
-| Redis caches Tonight by tile for 60 s and holds nothing not in Postgres | Covered (bug 3) | `test_privacy_and_cache::TestTonightCache` |
+| Redis caches Tonight by tile for 60 s and holds nothing not in Postgres | Covered (bug 3, fixed) | `test_privacy_and_cache::TestTonightCache` |
 
 ### Task acceptance criteria
 
@@ -178,7 +181,7 @@ checked and the rest needs a device, a decision or code that isn't in `main` yet
 | B6 Idempotent signals; going_count equals going signals; one flag per user | Covered | `test_signals_and_flags.py` (including 12 people going at once) |
 | B7 Preview with a 10 s limit; duplicate link gives existing_event_id | Covered | `TestPreview`, `TestSameLinkTwice` |
 | B8 Bengaluru only, known venues first, key never sent | Covered | `TestVenueSearch` |
-| B9 2 confirms or host verify; end 4 h after start; flag threshold | Covered (bug 1) | `test_lifecycle.py` |
+| B9 2 confirms or host verify; end 4 h after start; flag threshold | Covered (bug 1, fixed) | `test_lifecycle.py` |
 | B10 OpenAPI file validates, matches the contract, served at /v1/openapi.json | Covered | `test_contract.py` (every operation's success and error responses) |
 | B11 Seed script and admin review endpoints | Partly | Admin endpoints in `test_lifecycle.py` and `test_contract.py`; the Phase 0 seed script is not tested |
 | A1 to A8 App tasks | Partly | The e2e suite covers A3 to A7 against the real backend; A2 sign-in by phone code; A8 location consent only in app unit tests |

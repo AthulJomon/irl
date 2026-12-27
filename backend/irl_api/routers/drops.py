@@ -157,7 +157,9 @@ def create_drop(
     starts = body.starts_at
     if starts < now - timedelta(minutes=5):
         raise bad_input("starts_at is in the past", "date_in_past")
-    if starts > now + timedelta(days=s.drop_max_days_ahead):
+    # The day picker offers whole days, so "60 days ahead" is a calendar day in Bengaluru time,
+    # not 60 x 24 hours from this minute: any time on day 60 is fine, day 61 is not.
+    if starts.astimezone(clock.IST).date() > now.astimezone(clock.IST).date() + timedelta(days=s.drop_max_days_ahead):
         raise bad_input(f"starts_at is more than {s.drop_max_days_ahead} days ahead", "date_too_far")
     if body.ends_at is not None:
         if body.ends_at.tzinfo is None or body.ends_at <= starts:

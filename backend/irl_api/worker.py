@@ -9,6 +9,7 @@ Run: celery -A irl_api.worker worker --beat --loglevel=info
 
 from celery import Celery
 
+from . import cache
 from .config import get_settings
 from .db import get_engine
 from .services import lifecycle
@@ -26,5 +27,8 @@ celery_app.conf.update(
 
 @celery_app.task(name="irl.lifecycle.run", autoretry_for=(Exception,), retry_backoff=True, max_retries=3)
 def run_lifecycle() -> dict:
-    with get_engine().begin() as conn:
-        return lifecycle.run_all(conn)
+    with get_engine().connect() as conn:
+        moved = lifecycle.run_all(conn)
+        conn.commit()
+        cache.after_commit(conn)
+    return moved

@@ -203,12 +203,6 @@ class TestCreate:
     def test_sixty_days_ahead_earlier_in_the_day_is_accepted(self, api, seed):
         assert drop(api, seed.user(), starts_at=iso(at("thu", 10) + timedelta(days=60))).status_code == 201
 
-    @pytest.mark.bug
-    @pytest.mark.xfail(
-        strict=True,
-        reason="Bug: the app's day picker offers the 60th day at any time, but the API counts 60 days "
-        "from this minute, so an evening event on day 60 dropped in the afternoon is refused.",
-    )
     def test_sixty_days_ahead_later_in_the_day_is_accepted(self, api, seed):
         # It is Thursday 8 PM. Day 60 at 9 PM is "60 days ahead" in the day picker.
         assert drop(api, seed.user(), starts_at=iso(at("thu", 21) + timedelta(days=60))).status_code == 201

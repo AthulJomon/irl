@@ -38,11 +38,11 @@ With `EXPO_PUBLIC_USE_MOCK_API=true` (the default) the app talks to an in-memory
 * A drop link containing `fail` behaves like a post the server couldn't read (422).
 * `https://instagram.com/p/example-gig` is already on the map, so it shows the duplicate path.
 
-To use the real backend, set `EXPO_PUBLIC_USE_MOCK_API=false` and `EXPO_PUBLIC_API_URL` to the API's base URL (without `/v1`). On a phone, use your computer's LAN IP, not `localhost`.
+To use the real backend, set `EXPO_PUBLIC_USE_MOCK_API=false` and `EXPO_PUBLIC_API_URL` to the API's base URL (a trailing `/` or `/v1` is dropped). Anything other than `false` keeps the mock, and an address that isn't `http(s)://` falls back to the mock with a warning in the Metro console. While `npm start` runs on your LAN, `localhost` is swapped for your computer's address so a phone on the same Wi-Fi reaches the backend; on the Android emulator use `http://10.0.2.2:8000`. The rules are in `src/api/apiSettings.ts`; every key is explained in [docs/SETUP.md](../docs/SETUP.md).
 
 ## What you need to provide
 
-None of these are in the repo. Put them in `app/.env`, which is git-ignored.
+None of these are in the repo. Put them in `app/.env`, which is git-ignored. Where to get each one, step by step: [docs/SETUP.md](../docs/SETUP.md).
 
 | Variable | What it is | Without it |
 | --- | --- | --- |
